@@ -23,3 +23,7 @@ What stays in the apps: the names of the options and levels (Audiobooks is trans
 not yet), how a sound is saved, and everything else.
 
 Test: `./gradlew :sound:allTests`
+
+## Licence
+
+MIT, see `LICENSE`.
