@@ -1,0 +1,11 @@
+# Keep these the same as the apps' (an included build shares their Gradle run).
+[versions]
+androidGradlePlugin = "9.5.3"
+kotlin = "2.5.0"
+
+[libraries]
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+[plugins]
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
