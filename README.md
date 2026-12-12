@@ -19,10 +19,17 @@ check both apps after changing anything. Keep the Android Gradle Plugin and Kotl
 - `sound` (Kotlin Multiplatform; Android, iOS): `AudioEffects`, the speech/louder/even-volume
   processing on DynamicsProcessing; `SoundLevels`; `smartRewindMs`.
 
-What stays in the apps: the names of the options and levels (Audiobooks is translated, Podcasts
-not yet), how a sound is saved, and everything else.
+- `media` (Android): Android Auto and the system's media controls. `CarSession`: the car's own
+  session beside the phone's (who gets it, the stand-in controller that gives the car its buttons,
+  no previous/next, headset and steering-wheel keys as skips); `PauseOnStopPlayer`; `CarButtons`:
+  skips, and clear speech, louder and speed buttons with an icon for each state (the icons are here);
+  `ReadOnlyFileProvider`, the base of the apps' artwork providers.
 
-Test: `./gradlew :sound:allTests`
+What stays in the apps: the names of the options, levels and buttons (Audiobooks is translated,
+Podcasts not yet), how a sound is saved, what the car lists, and everything else.
+
+Test: `./gradlew :sound:allTests :media:assemble`, then build both apps. To see what Android Auto
+sees, Clever Podcasts' `CarBrowserCheck` browses either app's service (argument `service=`).
 
 ## Licence
 
