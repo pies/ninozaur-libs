@@ -28,8 +28,18 @@ check both apps after changing anything. Keep the Android Gradle Plugin and Kotl
 What stays in the apps: the names of the options, levels and buttons (Audiobooks is translated,
 Podcasts not yet), how a sound is saved, what the car lists, and everything else.
 
+The car icons (`ic_car_*`) are made by `tools/car_icons.py` from Roboto Bold (SIL Open Font Licence;
+the font is not kept here): every icon fits the same box, so the car's buttons look one size. Change
+the script and run it again rather than editing the drawables.
+
 Test: `./gradlew :sound:allTests :media:assemble`, then build both apps. To see what Android Auto
 sees, Clever Podcasts' `CarBrowserCheck` browses either app's service (argument `service=`).
+
+To see the car's screen itself: install the Desktop Head Unit (`sdkmanager "extras;google;auto"`), on
+the phone turn on Android Auto's developer mode (tap its version ten times) and choose ⋮ → Start head
+unit server, then `adb forward tcp:5277 tcp:5277` and run `extras/google/auto/desktop-head-unit`. On
+Linux it needs `libc++.so.1` and `libc++abi.so.1`, which the NDK has: set `LD_LIBRARY_PATH` to
+`ndk/<version>/toolchains/llvm/prebuilt/linux-x86_64/lib`.
 
 ## Licence
 
