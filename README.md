@@ -29,7 +29,9 @@ What stays in the apps: the names of the options, levels and buttons (Audiobooks
 Podcasts not yet), how a sound is saved, what the car lists, and everything else.
 
 The car icons (`ic_car_*`) are made by `tools/car_icons.py` from Roboto Bold (SIL Open Font Licence;
-the font is not kept here): every icon fits the same box, so the car's buttons look one size. Change
+the font is not kept here): every icon fits the same box, so the car's buttons look one size. Speed is a
+dial over the number, louder a speaker over "+N"; the neutral states (1.0, +0) are grey, clear speech
+off is outlined bars. Change
 the script and run it again rather than editing the drawables.
 
 Test: `./gradlew :sound:allTests :media:assemble`, then build both apps. To see what Android Auto
