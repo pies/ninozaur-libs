@@ -3,7 +3,7 @@
 
 Every icon fits the same 24-unit box with the same margins, so the buttons look one size in
 Android Auto: speed as a dial over the number, louder as a speaker over "+N" ("+0" when off; it and 1.0x grey), clear speech as
-three bars, solid as many as the level (outlined ones are off; a dimmed icon would look disabled). Numbers are Roboto Bold outlines (SIL Open Font Licence):
+three bars, as many white as the level, the rest grey (all grey: off, as +0 and 1.0x). Numbers are Roboto Bold outlines (SIL Open Font Licence):
 
     python3 tools/car_icons.py path/to/Roboto[wdth,wght].ttf [preview.png]
 
@@ -73,7 +73,7 @@ def build(font_path):
     # louder: the speaker over "+N" ("+0": off)
     for level, label in enumerate(["+0", "+3", "+6", "+9", "+12"]):
         icons[f"ic_car_louder_{level}"] = symbol_over(t, SPEAKER, label, cap, "Louder: the speaker over how many dB it adds.", level == 0)
-    # clear speech: three bars, as many solid as the level, the rest outlined
+    # clear speech: three bars, as many white as the level, the rest grey
     for level in range(4):
         icons[f"ic_car_speech_{level}"] = bars(level)
     return icons
@@ -82,11 +82,8 @@ def build(font_path):
 def bars(level):
     paths = []
     for i, (x, top) in enumerate(BARS):
-        if i < level:
-            paths.append(f'  <path android:fillColor="#FFFFFFFF" android:pathData="M{x},20h4V{top}h-4z"/>')
-        else:  # the outline inside the bar's box, so solid and outlined bars are the same size
-            paths.append(f'  <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.5" android:strokeLineJoin="round"'
-                         f' android:pathData="M{x + 0.75},19.25h2.5V{top + 0.75}h-2.5z"/>')
+        a = "" if i < level else f' android:fillAlpha="{GREY}"'
+        paths.append(f'  <path android:fillColor="#FFFFFFFF"{a} android:pathData="M{x},20h4V{top}h-4z"/>')
     return (f"<!-- Clear speech {'off' if level == 0 else f'level {level}'}. Made by tools/car_icons.py. -->\n"
             '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp"'
             ' android:viewportWidth="24" android:viewportHeight="24">\n' + "\n".join(paths) + "\n</vector>\n")
